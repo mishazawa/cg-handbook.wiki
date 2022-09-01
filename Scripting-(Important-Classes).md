@@ -103,9 +103,7 @@ Both of these inherit from Unity’s `Object` class, but provide extra functiona
 
 Vectors are a fundamental mathematical concept which allow you to describe a direction and magnitude. Unity provides the Vector2, Vector3 and Vector4 classes for working with 2D, 3D, and 4D vectors.
 
-## Vector Arithmetic
-
-### Addition 
+## Addition 
 
 When two vectors are added together, the result is equivalent to taking the original vectors as “steps”, one after the other. Note that the order of the two parameters doesn’t matter, since the result is the same either way.
 
@@ -115,7 +113,7 @@ If the first vector is taken as a point in space then the second can be interpre
 
 If the vectors represent forces then it is more intuitive to think of them in terms of their direction and magnitude (the magnitude indicates the size of the force). Adding two force vectors results in a new vector equivalent to the combination of the forces. This concept is often useful when applying forces with several separate components acting at once.
 
-### Subtraction
+## Subtraction
 
 Vector subtraction is most often used to get the _direction and distance from one object to another_. If one point in space is subtracted from another, then the result is a vector that “points” from one object to the other. This vector’s magnitude is equal to the distance between the two positions.
 
@@ -132,7 +130,7 @@ If you only need to use the distance for comparison (for a proximity check, say)
 vec.sqrMagnitude < dist * dist
 ```
 
-### Scalar Multiplication and Division
+## Scalar Multiplication and Division
 
 The meaning of this is that a scalar only has “scale” or magnitude whereas a vector has both magnitude and direction.
 
@@ -144,7 +142,7 @@ These operations are useful when the vector represents a movement offset or a fo
 
 When any vector is divided by its own magnitude, the result is a vector with a magnitude of 1, which is known as a normalized vector. If a normalized vector is multiplied by a scalar then the magnitude of the result will be equal to that scalar value. This is useful when the direction of a force is constant but the strength is controllable.
 
-### Dot Product
+## Dot Product
 
 The dot product takes two vectors and returns a scalar. This scalar is equal to the magnitudes of the two vectors multiplied together and the result multiplied by the cosine of the angle between the vectors. When both vectors are normalized, the cosine essentially states how far the first vector extends in the second’s direction (or vice-versa - the order of the parameters doesn’t matter).
 
@@ -163,7 +161,7 @@ var fwdSpeed = Vector3.Dot(rigidbody.velocity, transform.forward);
 
 > The direction can be anything you like but the direction vector must always be normalized for this calculation. Not only is the result more correct than the magnitude of the velocity, it also **avoids the slow square root operation involved in finding the magnitude**.
 
-### Cross Product
+## Cross Product
 
 The cross product is only meaningful for 3D vectors. It takes two 3D vectors as input and returns another 3D vector as its result. The result vector is **perpendicular **to the two input vectors. You can use the “right hand screw rule” to remember the direction of the output vector from the ordering of the input vectors.
 
@@ -171,7 +169,7 @@ The cross product is only meaningful for 3D vectors. It takes two 3D vectors as 
 
 > Like the dot product, it is very efficient mathematically and can be used to optimize code that would otherwise depend on slower transcendental functions such as sine and cosine.
 
-### Computing a Normal/Perpendicular vector
+## Computing a Normal/Perpendicular vector
 
 A “normal” vector (ie. a vector perpendicular to a plane) is required frequently during mesh generation and is also useful in path following and other situations.
 
