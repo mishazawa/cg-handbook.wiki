@@ -1,6 +1,4 @@
-# Important Classes
-
-## GameObject
+# GameObject
 
 > `GameObject` class is used to represent anything which can exist in a Scene.
 
