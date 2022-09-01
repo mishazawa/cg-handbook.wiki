@@ -98,3 +98,81 @@ When creating your own objects via scripting, you typically do not want to inher
 - `ScriptableObject` if you want to create custom assets which can store serialized data.
 
 Both of these inherit from Unity’s `Object` class, but provide extra functionality to suit those purposes.
+
+# Vectors
+
+Vectors are a fundamental mathematical concept which allow you to describe a direction and magnitude. Unity provides the Vector2, Vector3 and Vector4 classes for working with 2D, 3D, and 4D vectors.
+
+## Vector Arithmetic
+
+### Addition 
+
+When two vectors are added together, the result is equivalent to taking the original vectors as “steps”, one after the other. Note that the order of the two parameters doesn’t matter, since the result is the same either way.
+
+![image](https://user-images.githubusercontent.com/7611372/187887966-25616b91-7759-4018-b8fb-5924ad152c25.png)
+
+If the first vector is taken as a point in space then the second can be interpreted as an offset or “jump” from that position.
+
+If the vectors represent forces then it is more intuitive to think of them in terms of their direction and magnitude (the magnitude indicates the size of the force). Adding two force vectors results in a new vector equivalent to the combination of the forces. This concept is often useful when applying forces with several separate components acting at once.
+
+### Subtraction
+
+Vector subtraction is most often used to get the _direction and distance from one object to another_. If one point in space is subtracted from another, then the result is a vector that “points” from one object to the other. This vector’s magnitude is equal to the distance between the two positions.
+
+![image](https://user-images.githubusercontent.com/7611372/187888426-36bedea2-1ef4-4251-b24e-83959c5b7c0c.png)
+
+> Note that the order of the two parameters **does** matter with subtraction
+
+> You can normalize a vector by dividing it by its own magnitude
+
+If you only need to use the distance for comparison (for a proximity check, say) then **you can avoid the magnitude calculation** altogether. The `sqrMagnitude` property gives the square of the magnitude value, and is calculated like the magnitude but without the time-consuming square root operation. Rather than compare the magnitude against a known distance, you can compare the squared magnitude against the squared distance.
+
+```c#
+// This is much more efficient than using the true magnitude in the comparison.
+vec.sqrMagnitude < dist * dist
+```
+
+### Scalar Multiplication and Division
+
+The meaning of this is that a scalar only has “scale” or magnitude whereas a vector has both magnitude and direction.
+
+Multiplying a vector by a scalar results in a vector that points in the same direction as the original. However, the new vector’s magnitude is equal to the original magnitude multiplied by the scalar value.
+
+Likewise, scalar division divides the original vector’s magnitude by the scalar.
+
+These operations are useful when the vector represents a movement offset or a force. They allow you to change the magnitude of the vector without affecting its direction.
+
+When any vector is divided by its own magnitude, the result is a vector with a magnitude of 1, which is known as a normalized vector. If a normalized vector is multiplied by a scalar then the magnitude of the result will be equal to that scalar value. This is useful when the direction of a force is constant but the strength is controllable.
+
+### Dot Product
+
+The dot product takes two vectors and returns a scalar. This scalar is equal to the magnitudes of the two vectors multiplied together and the result multiplied by the cosine of the angle between the vectors. When both vectors are normalized, the cosine essentially states how far the first vector extends in the second’s direction (or vice-versa - the order of the parameters doesn’t matter).
+
+![image](https://user-images.githubusercontent.com/7611372/187889935-54480030-55bc-4ca0-a6d5-53ecb5ae7555.png)
+
+The dot product is useful if you want to calculate the amount of one vector’s magnitude that lies in the direction of another vector.
+
+> The dot product is a mathematically simpler operation than calculating the cosine, so it can be used in place of the `Mathf.Cos` function or the vector magnitude operation in some circumstances (it doesn’t do exactly the same thing but sometimes the effect is equivalent). However, calculating the dot product function takes much less CPU time and so it can be a valuable optimization.
+
+```c# 
+/*
+For example, a car’s speedometer typically works by measuring the rotational speed of the wheels. The car may not be moving directly forward (it may be skidding sideways, for example) in which case part of the motion will not be in the direction the car is facing - and so won’t be measured by the speedometer. The magnitude of an object’s rigidbody.velocity vector will give the speed in its direction of overall motion but to isolate the speed in the forward direction, you should use the dot product
+*/
+var fwdSpeed = Vector3.Dot(rigidbody.velocity, transform.forward);
+```
+
+> The direction can be anything you like but the direction vector must always be normalized for this calculation. Not only is the result more correct than the magnitude of the velocity, it also **avoids the slow square root operation involved in finding the magnitude**.
+
+### Cross Product
+
+The cross product is only meaningful for 3D vectors. It takes two 3D vectors as input and returns another 3D vector as its result. The result vector is **perpendicular **to the two input vectors. You can use the “right hand screw rule” to remember the direction of the output vector from the ordering of the input vectors.
+
+> The magnitude of the result is equal to the magnitudes of the input vectors multiplied together and then that value multiplied by the sine of the angle between them.
+
+> Like the dot product, it is very efficient mathematically and can be used to optimize code that would otherwise depend on slower transcendental functions such as sine and cosine.
+
+### Computing a Normal/Perpendicular vector
+
+A “normal” vector (ie. a vector perpendicular to a plane) is required frequently during mesh generation and is also useful in path following and other situations.
+
+
