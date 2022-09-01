@@ -201,3 +201,74 @@ perp /= perpLength;
 ```
 
 > The area of the triangle is equal to `perpLength / 2`.
+
+# Quaternion
+
+Unity uses the `Quaternion` class to store the three dimensional orientation of GameObjects, as well as using them to describe a relative rotation from one orientation to another.
+
+When dealing with handling rotations in your scripts, you should use the `Quaternion` class and its functions to create and modify rotational values. There are some situations where it is valid to use Euler angles, but you should bear in mind:
+
+- You should use the Quaternion Class functions that deal with Euler angles
+- Retrieving, modifying, and re-applying Euler values from a rotation can cause unintentional side-effects
+
+When you read the `.eulerAngles` property, Unity converts the Quaternion's internal representation of the rotation to Euler angles. Because, there is more than one way to represent any given rotation using Euler angles, the values you read back out may be quite different from the values you assigned. This can cause confusion if you are trying to gradually increment the values to produce animation.
+
+## Creating Rotations:
+
+- `Quaternion.LookRotation`
+- `Quaternion.Angle`
+- `Quaternion.AngleAxis`
+- `Quaternion.FromToRotation`
+
+## Manipulating Rotations:
+
+- `Quaternion.Slerp`
+- `Quaternion.Inverse`
+- `Quaternion.RotateTowards`
+
+`Transform` class also provides methods which allow you to work with the `Quaternion` rotations:
+
+- `Transform.Rotate`
+- `Transform.RotateAround`
+
+Wrong:
+
+```c#
+// rotation scripting mistake #1
+// the mistake here is that we are modifying the x value of a quaternion
+// this value does not represent an angle, and does not produce desired results
+
+void Update ()
+{
+    var rot = transform.rotation;
+    rot.x += Time.deltaTime * 10;
+    transform.rotation = rot;
+}
+
+// rotation scripting mistake #2
+// Read, modify, then write the Euler values from a Quaternion.
+// Because these values are calculated from a Quaternion,
+// each new rotation might return very different Euler angles, which might suffer from gimbal lock.
+
+void Update ()
+{
+    var angles = transform.rotation.eulerAngles;
+    angles.x += Time.deltaTime * 10;
+    transform.rotation = Quaternion.Euler(angles);
+}
+```
+
+Correct:
+
+```c#
+// Rotation scripting with Euler angles correctly.
+// Store the Euler angle in a class variable, and only use it to
+// apply it as an Euler angle, but never rely on reading the Euler back.
+
+float x;
+void Update ()
+{
+    x += Time.deltaTime * 10;
+    transform.rotation = Quaternion.Euler(x,0,0);
+}
+```
