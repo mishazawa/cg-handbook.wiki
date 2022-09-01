@@ -1,5 +1,5 @@
 - [ ] [Design Patterns](#design-patterns)
-- [ ] [SOLID](#solid)
+- [ ] [SOLID](./SOLID)
 - [ ] [Unity Fundamentals](#unity-fundamentals)
 - [ ] [Unity Scripting/Important classes](#important-classes) 
 - [ ] Physics
