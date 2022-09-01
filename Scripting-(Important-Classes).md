@@ -175,4 +175,31 @@ The cross product is only meaningful for 3D vectors. It takes two 3D vectors as 
 
 A “normal” vector (ie. a vector perpendicular to a plane) is required frequently during mesh generation and is also useful in path following and other situations.
 
+Given three points in the plane, say the corner points of a mesh triangle, you can find the normal as follows:
 
+- Pick one of the three points
+- Subtract it from each of the two other points separately (resulting in two new vectors, “Side 1” and “Side 2”)
+- Calculate the cross product of the vectors “Side 1” and “Side 2”
+- The result of the cross product is a new vector that is perpendicular to the plane.
+
+![image](https://user-images.githubusercontent.com/7611372/187892399-bd158483-2ff3-42ae-9b01-83b3a89694a1.png)
+
+```c#
+Vector3 a;
+Vector3 b;
+Vector3 c;
+
+Vector3 side1 = b - a;
+Vector3 side2 = c - a;
+
+Vector3 normal = Vector3.Cross(side1, side2);
+```
+
+For meshes, the normal vector must also be normalized. This can be done with the normalized property, but there is another trick which is occasionally useful. You can also normalize the perpendicular vector by dividing it by its magnitude:
+
+```c#
+float perpLength = perp.magnitude;
+perp /= perpLength;
+```
+
+> The area of the triangle is equal to `perpLength / 2`.
