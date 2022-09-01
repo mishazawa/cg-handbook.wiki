@@ -285,3 +285,103 @@ The main use cases for ScriptableObjects are:
 
 - Saving and storing data during an Editor session
 - Saving data as an Asset in your Project to use at run time
+
+
+# Time
+
+The Time class has a few properties which provide you with numeric values that allow you to measure time elapsing while your game or app is running. For example:
+
+- `Time.time` returns the amount of time in seconds since your project started playing.
+- `Time.deltaTime` returns the amount of time in seconds that elapsed since the last frame completed. This value varies depending on the frames per second (FPS) rate at which your game or app is running.
+
+The Time class also provides you with properties which allow you to control and limit how time elapses, for example:
+
+- `Time.timeScale` controls the rate at which time elapses. You can read this value, or set it to control how fast time passes, allowing you to create slow-motion effects.
+- `Time.fixedDeltaTime` controls the interval of Unity’s fixed timestep loop (used for physics, and if you want to write deterministic time-based code).
+- `Time.maximumDeltaTime` sets an upper limit on the amount of time the engine will report as having passed by the “delta time” properties above.
+
+## Variable and Fixed time steps
+
+Unity has two systems which track time, one with a variable amount of time between each step, and one with a fixed amount of time between each step.
+
+The variable time step system operates on the repeated process of drawing a frame to the screen, and running your app or game code once per frame.
+
+The fixed time step system steps forward at a pre-defined amount each step, and is not linked to the visual frame updates. It is more commonly associated with the physics system, which runs at the rate specified by the fixed time step size, but you can also execute your own code each fixed time step if necessary.
+
+## Variable frame rate management
+
+The frame rate of your game or app can vary because of the time it takes to display and execute the code for each frame. This is is affected by the capabilities of the device on which it is running, and also on the varying amount of complexity of the graphics displayed and computation required each frame. For example, your game may run at a slower frame rate when there are one hundred characters active and on-screen, compared to when there is only one. This variable rate is often referred to as “frames per second”, or FPS.
+
+Unless otherwise constrained by your quality settings or by the Adaptive Performance package, Unity tries to run your game or app at the **fastest frame rate possible**.
+
+As the frame rate varies, the the object’s apparent speed also varies. If the game is running at 100 frames per second, the object moves one hundred times per second. But if the frame rate slows to 60 frames per second (due to CPU load, say) then it only steps forward sixty times a second and therefore covers a shorter distance over the same amount of time.
+
+In most cases this is undesirable, particularly with games and animation. It is much more common to want your in-game objects to move at steady and predictable speeds regardless of the frame rate. The solution is to scale the amount of the movement each frame by the amount of time elapsed each frame, which you can read from the `Time.deltaTime` property.
+
+> Depending on your target platform, use either `Application.targetFrameRate` or `QualitySettings.vSyncCount` to set the frame rate of your application.
+
+## Fixed Timestep
+
+Unlike the main frame update, Unity’s physics system works to a fixed timestep, which is important for the accuracy and consistency of the simulation. At the start of the each frame, Unity performs as many fixed updates as necessary to catch up with the current time.
+
+You can also execute your own code in sync with the fixed timestep, if necessary. This is most commonly used for executing your own physics-related code, such as applying a force to a Rigidbody.
+
+The `fixedDeltaTime` property controls the interval of Unity’s fixed timestep loop, and is specified in seconds.
+
+> Note: A lower timestep value means more frequent physics updates and more precise simulations, which leads to higher CPU load.
+
+## Controlling and handling variations in time
+
+Elapsed time variations can be slight. For example, in a game running at 60 frames per second, the actual number of frames per second may vary slightly, so that each frame lasts between 0.016 and 0.018 seconds. Larger variations can occur when your app performs heavy computations or garbage collection, or when the resources it needs to maintain its frame rate are being used by a different app.
+
+- `Time.time` indicates the amount of time elapsed since the player started, and so usually continuously and steadily rises.
+
+- `Time.deltaTime` indicates the amount of time elapsed since the last frame, and so ideally remains fairly constant.
+
+Both these values are subjective measures of time elapsed within your app or game. This means they take into account any scaling of time that you apply.
+
+The unscaled versions of each of these properties (`Time.unscaledTime` and `Time.unscaledDeltaTime`) ignore subjective variations and limitations, and report the actual time elapsed in both cases. This is useful for anything that should respond at a fixed speed even when the game is playing in slow-motion. An example of this is UI interaction animation.
+
+When a frame delay of larger than the `maximumDeltaTime` value occurs, Unity limits the value reported by `deltaTime`, and the amount added to the current time. The purpose of this limit is to avoid undesirable side-effects that might occur if the timestep exceeded that amount. If there was no limit, an object whose movement was scaled by `deltaTime` would be able to “glitch” through a wall in a game during a frame rate spike, because there would theoretically be no limit to how far an object could move from one frame to the next, so it could possibly jump from one side of an obstacle to another in a single frame without intersecting with it at all.
+
+The `Time.smoothDeltaTime` property reports an approximation of the recent `deltaTime` values with all variations smoothed out according to an algorithm. This is another technique to avoid undesirably large steps or fluctuations in movement or other time-based calculations. In particular, those which fall below the threshold set by `maximumDeltaTime`. The smoothing-out algorithm cannot predict future variations, but it gradually adapts its reported value to smooth out variations in the recently elapsed delta time values, so that the average reported time remains approximately equivalent to the actual amount of time elapsed.
+
+## Time variation and the physics system
+
+The `maximumDeltaTime` value also affects the physics system. The physics system uses the `fixedTimestep` value to determine how much time to simulate in each step. Unity tries to keep the physics simulation up-to-date with the amount of time that has elapsed and, as mentioned above, sometimes performs multiple physics updates per frame. However if the physics simulation fall too far behind, for example because of some heavy computation or a delay of some kind, the physics system may require a large number of steps to catch up with the current time. This large number of steps may then itself cause a further slow-down.
+
+To avoid this cyclic feedback of slowing down due to attempting to catch up, the `maximumDeltaTime` value also acts as a limit on the amount of time the physics system will simulate between any given two frames.
+
+If a frame update takes longer than `maximumDeltaTime` to process, the physics engine will not try to simulate any time beyond the `maximumDeltaTime`, and instead lets the frame processing catch up. Once the frame update has finished, the physics resumes as though no time has passed since it stopped. The result of this is that physics objects will not move perfectly in real time as they usually do, but will be slowed slightly. However, the physics “clock” will still track them as though they were moving normally. The slowing of physics time is usually not noticeable and is often an acceptable trade-off against gameplay performance.
+
+## Time Scale
+For special time effects such as slow-motion, it’s sometimes useful to slow the passage of game time so that animations and time-based calculations in your code happen at a slower pace. Furthermore, you may sometimes want to freeze game time completely, as when the game is paused. Unity has a Time Scale property that controls how fast game time proceeds relative to real time.
+
+> Note that the time scale doesn’t actually slow execution but instead changes the time step reported to the `Update` and `FixedUpdate` functions with `Time.deltaTime` and `Time.fixedDeltaTime`. Your `Update` function may be called just as often when you reduce your time scale, but the value of `deltaTime` each frame will be less. Other script functions aren’t affected by the time scale, so you can for example display a GUI with normal interaction when the game is paused.
+
+## Capture frame rate
+
+A special case of time management is where you want to record gameplay as a video. Since the task of saving screen images takes considerable time, the game’s normal frame rate is reduced, and the video doesn’t reflect the game’s true performance.
+
+To improve the video’s appearance, use the Capture Framerate property. The property’s default value is 0, for unrecorded gameplay. For recording. When you set the property’s value to anything other than zero, game time is slowed and the frame updates are issued at precise regular intervals. The interval between frames is equal to `1 / Time.captureFramerate`, so if you set the value to 5.0 then updates occur every fifth of a second. With the demands on frame rate effectively reduced, you have time in the Update function to save screenshots or take other actions:
+
+```c#
+void Start () {
+    // Set the playback frame rate (real time will not relate to game time after this).
+    Time.captureFramerate = frameRate;
+
+    // Create the folder
+    System.IO.Directory.CreateDirectory(folder);
+}
+
+
+void Update () {
+    // Append filename to folder name (format is '0005 shot.png"')
+    string name = string.Format("{0}/{1:D04} shot.png", folder, Time.frameCount );
+
+    // Capture the screenshot to the specified file.
+    Application.CaptureScreenshot(name);
+}
+```
+
+Using this technique improves the video, but can make the game much harder to play. Try different values of `Time.captureFramerate` to find a good balance.
