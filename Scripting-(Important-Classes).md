@@ -452,3 +452,145 @@ These simple helper functions are often useful in games or apps and can save you
 ## Logarithmic
 
 The `Log` function allows you to calculate the logarithm of a specified number, either the natural logarithm or in a specified base. Additionally the `Log10` function returns the base–10 logarithm of the specified number.
+
+
+# Random
+
+The Random class provides you with easy ways of generating various commonly required types of random values.
+
+## Simple random numbers
+
+- `Random.value` gives you a random floating point number between 0.0 and 1.0. A common usage is to convert it to a number between zero and a range of your choosing by multiplying the result.
+
+- `Random.Range` gives you a random number between a minimum and maximum value that you provide. It returns either an integer or a float, depending on whether the min and max values provided are integers or floats.
+
+## Random points within Circles or Spheres
+
+- `Random.insideUnitCircle` returns a randomly selected point inside a circle with a radius of 1 (Again you can multiply the result to get a random point within a circle of any size).
+
+- `Random.insideUnitSphere` returns a randomly selected point inside a sphere with a radius of 1.
+
+- `Random.onUnitSphere` returns a randomly selected point on the surface of a sphere with a radius of 1.
+
+## Other types of random values
+
+- `Random.rotation` to generate a random rotation.
+
+- `Random.ColorHSV` to generate a random color.
+
+## Choosing a Random Item from an Array
+
+> `Random.Range` returns a value from a range that includes the first parameter but excludes the second, so using `myArray.Length` here gives the correct result.
+
+```c#
+
+var element = myArray[Random.Range(0, myArray.Length)];
+
+```
+
+## Shuffling a List
+
+```c#
+void Shuffle (int[] deck) {
+    for (int i = 0; i < deck.Length; i++) {
+        int temp = deck[i];
+        int randomIndex = Random.Range(i, deck.Length);
+        deck[i] = deck[randomIndex];
+        deck[randomIndex] = temp;
+    }
+}
+```
+
+## Choosing from a Set of Items Without Repetition
+
+A common task is to pick a number of items randomly from a set without picking the same one more than once. This can be done by iterating through the items in sequence, making a random decision for each as to whether or not it gets added to the chosen set. As each item is visited, the probability of its being chosen is equal to the number of items still needed divided by the number still left to choose from.
+
+```c#
+
+float probability = needToPick / itemsLeftInSet;
+
+// check rand > probability...
+```
+
+> Note that although the selection is random, items in the chosen set will be in the same order they had in the original array. If the items are to be used one at a time in sequence then the ordering can make them partly predictable, so it may be necessary to shuffle the array before use.
+
+<details>
+  <summary>Full code</summary>
+
+  ```c#
+  Random randomGen = new Random();
+
+  float rand () {
+    return (float)randomGen.NextDouble ();
+  }
+
+  int randRange(int a, int b) {
+   return randomGen.Next(a, b);
+  }
+
+  void Shuffle (int[] deck) {
+      for (int i = 0; i < deck.Length; i++) {
+          int temp = deck[i];
+          int randomIndex = randRange(i, deck.Length);
+          deck[i] = deck[randomIndex];
+          deck[randomIndex] = temp;
+      }
+
+  }
+
+
+  int[] ChooseSet (int[] pickFrom, int numRequired) {
+    var res  = new int[numRequired];
+    int rest = numRequired;
+
+    for (var left = pickFrom.Length; left > 0; left--) {
+
+      float prob = (float)rest/(float)left;
+
+      if (rand() <= prob) {
+        rest--;
+        res[rest] = pickFrom[left - 1];
+      }
+
+      if (left == 0) break;
+    }
+
+    return res;
+  }
+
+  void Main()
+  {
+
+    var arr = new int[]{1,2,3,4,5,6,7,8,9};
+    Shuffle(arr);
+    var asd = ChooseSet(arr, 5);
+    foreach (var i in asd) {
+
+      Console.WriteLine($"{i}");
+    }
+  }
+
+  ```
+</details>
+
+## Random Points in Space
+
+```c#
+var randVec = Vector3(Random.value, Random.value, Random.value);
+```
+
+This gives a point inside a cube with sides one unit long. The cube can be scaled simply by multiplying the X, Y and Z components of the vector by the desired side lengths. If one of the axes is set to zero, the point will always lie within a single plane.
+
+
+When the volume is a sphere (ie, when you want a random point within a given radius from a point of origin), you can use `Random.insideUnitSphere` multiplied by the desired radius:
+
+```c#
+var randWithinRadius = Random.insideUnitSphere * radius;
+```
+
+Note that if you set one of the resulting vector’s components to zero, you will not get a correct random point within a circle. Although the point is indeed random and lies within the right radius, the probability is heavily biased toward the center of the circle and so points will be spread very unevenly. You should use `Random.insideUnitCircle` for this task instead:
+
+```c#
+var randWithinCircle = Random.insideUnitCircle * radius;
+```
+
