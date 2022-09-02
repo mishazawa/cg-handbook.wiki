@@ -385,3 +385,70 @@ void Update () {
 ```
 
 Using this technique improves the video, but can make the game much harder to play. Try different values of `Time.captureFramerate` to find a good balance.
+
+# Mathf
+
+Unity’s Mathf class provides a collection of common math functions, including trigonometric, logarithmic, and other functions commonly required in games and app development.
+
+## Trigonometric
+
+All Unity’s trigonometry functions work in radians.
+
+- `Sin`
+- `Cos`
+- `Tan`
+- `Asin`
+- `Acos`
+- `Atan`
+- `Atan2`
+
+`PI` is available as a constant, and you can multiply by the static values `Rad2Deg` or `Deg2Rad` to convert between radians and degrees.
+
+```c#
+
+var deg = .5f * Rad2Deg; // 360 / (PI * 2)
+
+var rad = 180f * Deg2Rad; // (PI * 2) / 360
+
+```
+
+## Powers and Square Roots
+
+- `Pow`
+- `Sqrt`
+- `Exp`
+
+These are useful when working with common binary data sizes, which are often constrained or optimized to power-of-two values (such as texture dimensions):
+
+- `ClosestPowerOfTwo`
+- `NextPowerOfTwo`
+- `IsPowerOfTwo`
+
+## Interpolation
+
+Interpolation functions allows you to calculate a value that is some way between two given points.
+
+- `Lerp`
+- `LerpAngle`
+- `LerpUnclamped`
+- `InverseLerp`
+- `MoveTowards`
+- `MoveTowardsAngle`
+- `SmoothDamp`
+- `SmoothDampAngle`
+- `SmoothStep`
+
+> The `Vector` classes and the `Quaternion` class all have their own interpolation functions (such as `Quaternion.Lerp`) which allow you to interpolate positions, directions and rotations in multiple dimensions.
+
+## Limiting and repeating values
+
+These simple helper functions are often useful in games or apps and can save you time when you need to limit values to a certain range or repeat them within a certain range.
+
+- `Max` and `Min`
+- `Repeat` and `PingPong`
+- `Clamp` and `Clamp01`
+- `Ceil` and `Floor`
+
+## Logarithmic
+
+The `Log` function allows you to calculate the logarithm of a specified number, either the natural logarithm or in a specified base. Additionally the `Log10` function returns the base–10 logarithm of the specified number.
