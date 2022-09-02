@@ -594,3 +594,30 @@ Note that if you set one of the resulting vector’s components to zero, you wil
 var randWithinCircle = Random.insideUnitCircle * radius;
 ```
 
+# Debug
+
+The Debug class allows you to visualise information in the Editor that may help you understand or investigate what is going on in your project while it is running.
+
+## Logging errors, warnings and messages
+
+```c#
+Debug.Log("This is a log message.");
+Debug.LogWarning("This is a warning message!");
+Debug.LogError("This is an error message!");
+```
+
+> You can also optionally provide a second parameter to these log methods to indicate that the message is associated with a particular GameObject
+
+The Debug class also offers two methods for drawing lines in the Scene view and Game view.
+
+- `Debug.DrawLine`
+- `Debug.DrawRay`
+
+
+# Gizmos & Handles
+
+The Gizmos and Handles classes allows you to draw lines and shapes in the Scene view and Game view, as well as interactive handles and controls. These two classes together provide a way for you to extend what is shown in these views and build interactive tools to edit your project in any way you like.
+
+The Gizmos class allows you to draw lines, spheres, cubes, icons, textures and meshes into the Scene view to use as debugging, set-up aids, or tools while developing your project.
+
+Handles are similar to Gizmos, but provide more functionality in terms of interactivity and manipulation. The 3D controls that Unity itself provides to manipulate items in the Scene view are a combination of Gizmos and Handles. There are a number of built-in Handle GUIs, such as the familiar tools to position, scale and rotate an object via the Transform component. However, you can define your own Handle GUIs to use with custom component editors.
