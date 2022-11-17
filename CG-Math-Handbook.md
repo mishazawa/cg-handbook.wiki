@@ -96,6 +96,15 @@ deg = rad * 180 / PI
 
 ![image](https://user-images.githubusercontent.com/7611372/202475393-f1efca6d-5d7c-4484-af3b-961bb0c6097d.png)
 
+### `secant`, `cosecant` & `cotan`
+Just inverted `sin`, `cos` and `tan`.
+
+```js
+secant   = 1/sin(rad)
+cosecant = 1/cos(rad)
+cotan    = 1/tan(rad)
+```
+
 ### Unit circle 
 ![image](https://user-images.githubusercontent.com/7611372/202477157-989816ad-88f8-4cd3-a75c-d17688e4ceb7.png)
 
