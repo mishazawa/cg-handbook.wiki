@@ -76,3 +76,19 @@ v3 = cross(v1, v2); // 0, 0, 1
 ```
 
 # Trigonometry
+## Radians/degrees
+
+PI = length of circle divided by its diameter.
+
+```js
+PI rad = 180 degrees
+2PI = 360
+```
+
+### Conversion
+
+```js
+rad = deg * PI / 180
+
+deg = rad * 180 / PI
+```
