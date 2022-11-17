@@ -41,7 +41,7 @@ Normalized vector which is 1 unit length.
 Magnitude - length/size of vector.
 
 ```js
-v = vec3(5, 5, 5)
+v = vec(5, 5, 5)
 v.length // 8.66025
 
 v1 = normalize(v)// 0.57735, 0.57735, 0.57735
@@ -65,3 +65,12 @@ dot(v1, v3); // -1
 
 ### Cross product
 
+Cross product calculates perpendicular vector to another two vectors.
+
+![image](https://user-images.githubusercontent.com/7611372/202467877-50be9ed2-7171-4c9b-923a-eff29785cb2d.png)
+
+```js
+v1 = vec(1, 0, 0);
+v2 = vec(0, 1, 0);
+v3 = cross(v1, v2); // 0, 0, 1
+```
