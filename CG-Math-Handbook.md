@@ -220,11 +220,15 @@ const m = new THREE.Matrix4();
 
 ### Determinant
 
+Used to check is matrix has inverse matrix variant.
+
 ### Transpose
+
+Swap rows with columns.
 
 ### Multiplication scalar
 
-Just each number multiplied by number.
+Just each number multiplied.
 
 ```
 [A A A]       [kA kA kA]
@@ -261,3 +265,30 @@ Operation order is matter. TRS ≠ RTS ≠ SRT.
 [a b] * [1 0] = [a b]
 [c d]   [0 1]   [c d]
 ```
+
+### Transformation matrix
+
+```js
+// Position
+
+1 0 0 0
+0 1 0 0
+0 0 1 0
+x y z 1
+
+// Rotation
+r r r 0
+r r r 0
+r r r 0
+0 0 0 1
+
+// Scale
+
+x 0 0 0
+0 y 0 0
+0 0 z 0
+0 0 0 1
+```
+
+
+
