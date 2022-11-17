@@ -35,3 +35,19 @@ v2 = v1 / 10; // or v1 * 0.1
 // 1, 1, 0
 ```
 
+### Normalization and magnitude
+Normalized vector which is 1 unit length.
+
+Magnitude - length/size of vector.
+
+```js
+v = vec3(5, 5, 5)
+v.length // 8.66025
+
+v1 = normalize(v)// 0.57735, 0.57735, 0.57735
+v1.length // 1
+```
+### Dot product
+
+### Cross product
+
