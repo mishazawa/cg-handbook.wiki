@@ -1,7 +1,7 @@
 - [ ] [Design Patterns](./Design-patterns)
 - [ ] [SOLID](./SOLID)
-- [ ] [Unity Fundamentals](#unity-fundamentals)
-- [ ] [Unity Scripting/Important classes](#important-classes) 
+- [ ] [Unity Fundamentals](./unity-fundamentals)
+- [ ] [Unity Scripting/Important classes](./important-classes) 
 - [ ] Physics
 - [ ] [Math](./CG-Math-Handbook)
 - [ ] Graphics
