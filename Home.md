@@ -3,7 +3,7 @@
 - [ ] [Unity Fundamentals](#unity-fundamentals)
 - [ ] [Unity Scripting/Important classes](#important-classes) 
 - [ ] Physics
-- [ ] Math
+- [ ] [Math](./CG-Math-Handbook)
 - [ ] Graphics
 - [ ] Audio
 - [ ] UI
