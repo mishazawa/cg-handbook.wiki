@@ -150,3 +150,29 @@ angle = atan(b/c) // tan (0 - 90) =/
 ```js
 angle = atan2(b, c); // atan2(y, x)
 ```
+
+# Quaternion
+
+Representation of rotation.
+
+```js
+vec4(x, y, z, w)
+```
+### Houdini
+
+```vex
+vector  v = {1, 0, 0};
+vector4 q = quaternion($PI/2., {0, 1, 0});
+
+qrotate(q, v);
+```
+
+### Three.js
+
+```js
+const quaternion = new THREE.Quaternion();
+quaternion.setFromAxisAngle( new THREE.Vector3( 0, 1, 0 ), Math.PI / 2 );
+
+const vector = new THREE.Vector3( 1, 0, 0 );
+vector.applyQuaternion( quaternion );
+```
