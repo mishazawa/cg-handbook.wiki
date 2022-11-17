@@ -4,7 +4,7 @@
 - [ ] [Unity Scripting/Important classes](./Scripting-(Important-Classes)) 
 - [ ] Physics
 - [ ] [Math](./CG-Math-Handbook)
-- [ ] Graphics
+- [ ] WebGL Graphics
 - [ ] Audio
 - [ ] UI
 - [ ] Navigation
