@@ -234,7 +234,7 @@ Just each number multiplied by number.
 
 ### Multiplication vector
 
-Same as multiplicatio with matrix, aka **column matrix**.
+Same as multiplication with matrix, aka **column matrix**.
 
 ```
 // column based (OpenGL)
