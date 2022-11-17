@@ -222,6 +222,14 @@ const m = new THREE.Matrix4();
 
 Used to check is matrix has inverse matrix variant.
 
+### Inverse
+
+Used to revese transformations.
+
+```
+@P *= inverse(4@mat);
+```
+
 ### Transpose
 
 Swap rows with columns.
