@@ -74,3 +74,5 @@ v1 = vec(1, 0, 0);
 v2 = vec(0, 1, 0);
 v3 = cross(v1, v2); // 0, 0, 1
 ```
+
+# Trigonometry
