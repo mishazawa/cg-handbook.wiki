@@ -134,3 +134,19 @@ for (let i = 0; i < 360; i++) {
   point(pos);
 }
 ```
+## Inverse trigonometry (to estimate angle value)
+
+<img width="264" alt="image" src="https://user-images.githubusercontent.com/7611372/202486524-14449b98-7cd9-434d-a8ec-5984dbe82fd6.png">
+
+
+```js 
+angle = asin(b/a) // sin (0 - 90)
+angle = acos(c/a) // cos (0 - 180)
+angle = atan(b/c) // tan (0 - 90) =/
+```
+
+### Atan2 to estimate 0 - 360
+
+```js
+angle = atan2(b, c); // atan2(y, x)
+```
