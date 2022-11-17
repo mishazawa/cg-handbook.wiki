@@ -215,3 +215,39 @@ matrix m = ident();
 ```js
 const m = new THREE.Matrix4();
 ```
+
+## Operations with matrices
+
+### Determinant
+
+### Transpose
+
+### Multiplication scalar
+
+Just each number multiplied by number.
+
+```
+[A A A]       [kA kA kA]
+[A A A] * k = [kA kA kA]
+[A A A]       [kA kA kA]
+```
+
+### Multiplication vector
+
+### Multiplication matrix
+
+Operation order is matter. TRS ≠ RTS ≠ SRT.
+
+**ROW x COLUMN**
+
+```
+[a b] * [e f] = [a*e + b*g][a*f + b*h]
+[c d]   [g h]   [c*e + d*g][c*f + d*h]
+```
+
+#### Identity matrix
+
+```
+[a b] * [1 0] = [a b]
+[c d]   [0 1]   [c d]
+```
