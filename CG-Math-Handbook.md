@@ -92,3 +92,24 @@ rad = deg * PI / 180
 
 deg = rad * 180 / PI
 ```
+## `sin`, `cos` & `tan`
+
+![image](https://user-images.githubusercontent.com/7611372/202475393-f1efca6d-5d7c-4484-af3b-961bb0c6097d.png)
+
+### Unit circle 
+![image](https://user-images.githubusercontent.com/7611372/202477157-989816ad-88f8-4cd3-a75c-d17688e4ceb7.png)
+
+```js
+x = radius * cos(sampled_angle);
+y = radius * sin(sampled_angle);
+```
+
+```js 
+// draw circle
+for (let i = 0; i < 360; i++) {
+  const irad = degToRad(i);
+  pos = r * vec(cos(irad), sin(irad));
+  point(pos);
+}
+```
+
