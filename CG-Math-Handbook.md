@@ -104,6 +104,8 @@ x = radius * cos(sampled_angle);
 y = radius * sin(sampled_angle);
 ```
 
+<img width="300" alt="image" src="https://user-images.githubusercontent.com/7611372/202478478-714d452d-1c82-4427-b0e8-cae6fd4ceb91.png">
+
 ```js 
 // draw circle
 for (let i = 0; i < 360; i++) {
@@ -112,4 +114,3 @@ for (let i = 0; i < 360; i++) {
   point(pos);
 }
 ```
-
