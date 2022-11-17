@@ -179,3 +179,23 @@ quaternion.setFromAxisAngle( new THREE.Vector3( 0, 1, 0 ), Math.PI / 2 );
 const vector = new THREE.Vector3( 1, 0, 0 );
 vector.applyQuaternion( quaternion );
 ```
+
+### Dihedral
+
+Generate quaternion to rotate object from one vector to another;
+
+```
+vector v1 = {1, 0, 0};
+vector v2 = {0, 1, 0};
+
+vector4 q = dihedral(v1, v2);
+
+@P = qrotate(q, @P);
+
+```
+<img width="428" alt="image" src="https://user-images.githubusercontent.com/7611372/202494756-a5dd486e-58e0-4fd4-b8c3-90a5ef8a9b87.png">
+
+
+
+
+
