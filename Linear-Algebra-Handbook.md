@@ -49,5 +49,19 @@ v1.length // 1
 ```
 ### Dot product
 
+Dot product is projection of length of vector to another vector.
+
+![image](https://user-images.githubusercontent.com/7611372/202464977-18c9a3d6-ee87-4491-a1a4-5530a85ac782.png)
+
+```js
+v1 = vec(1, 0, 0);
+v2 = vec(0, 1, 0);
+v3 = vec(-1, 0, 0);
+
+dot(v1, v2); // 0
+dot(v1, v1); // 1
+dot(v1, v3); // -1
+```
+
 ### Cross product
 
