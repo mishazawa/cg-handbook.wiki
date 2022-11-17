@@ -116,6 +116,7 @@ for (let i = 0; i < 360; i++) {
 ```
 
 <img width="539" alt="image" src="https://user-images.githubusercontent.com/7611372/202481295-56e1d56f-d00e-4ffc-9c61-ecc734b82d9d.png">
+
 ```js
 // draw wave
 for (let i = 0; i < 360; i++) {
