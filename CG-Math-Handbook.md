@@ -161,11 +161,14 @@ vec4(x, y, z, w)
 ### Houdini
 
 ```vex
-vector  v = {1, 0, 0};
-vector4 q = quaternion($PI/2., {0, 1, 0});
+v@v = {1, 0, 0};
+vector4 q = quaternion($PI/2, {0, 1, 0});
 
-qrotate(q, v);
+@N = qrotate(q, @v);
 ```
+
+<img width="341" alt="image" src="https://user-images.githubusercontent.com/7611372/202493177-c346cd5e-46f5-4ff5-a4d2-ad28c2c7509f.png">
+
 
 ### Three.js
 
