@@ -197,5 +197,21 @@ vector4 q = dihedral(v1, v2);
 
 # Matrices / Transformations
 
+Grid of numbers.
 
+### Identity matrix
 
+```
+1 0 0 0
+0 1 0 0
+0 0 1 0
+0 0 0 1
+```
+
+```vex
+matrix m = ident();
+```
+
+```js
+const m = new THREE.Matrix4();
+```
