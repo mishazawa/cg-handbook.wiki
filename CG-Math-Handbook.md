@@ -236,6 +236,14 @@ Just each number multiplied by number.
 
 Same as multiplicatio with matrix, aka **column matrix**.
 
+```
+// column based (OpenGL)
+M*vec = res
+
+// row based (DirectX, Houdini)
+vec*M = res
+```
+
 ### Multiplication matrix
 
 Operation order is matter. TRS ≠ RTS ≠ SRT.
