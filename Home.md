@@ -2,9 +2,10 @@
 - [ ] [SOLID](./SOLID)
 - [ ] [Unity Fundamentals](./unity-fundamentals)
 - [ ] [Unity Scripting/Important classes](./Scripting-(Important-Classes)) 
-- [ ] Physics
 - [ ] [Math](./CG-Math-Handbook)
-- [ ] WebGL Graphics
+- [ ] [Lighting](./Lighting)
+- [ ] [WebGL Graphics](./WebGL-Graphics)
+- [ ] Physics
 - [ ] Audio
 - [ ] UI
 - [ ] Navigation
