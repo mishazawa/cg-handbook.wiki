@@ -18,6 +18,8 @@ Export model(scene)
 ## Load glb
 
 ```ts
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
+
 // helper fn
 // to load glb model
 // https://threejs.org/docs/#examples/en/loaders/GLTFLoader
