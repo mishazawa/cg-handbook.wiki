@@ -182,7 +182,17 @@ vector.applyQuaternion( quaternion );
 
 ### Dihedral
 
-Generate quaternion to rotate object from one vector to another;
+A `dihedral` operation is a type of symmetry that involves a reflection across a plane, followed by a rotation about an axis that is perpendicular to that plane.
+
+To apply a dihedral operation to a vector, you can follow these steps:
+
+1. Determine the plane of reflection and the axis of rotation. This is important because it will determine the direction of the reflection and the amount of rotation.
+
+2. Reflect the vector across the plane of reflection. This can be done by multiplying the vector by a matrix that represents the reflection.
+
+3. Rotate the vector about the axis of rotation. This can be done by multiplying the vector by a matrix that represents the rotation.
+
+4. Repeat the reflection and rotation steps as needed to achieve the desired dihedral symmetry.
 
 ```
 vector v1 = {1, 0, 0};
