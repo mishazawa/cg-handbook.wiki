@@ -17,6 +17,8 @@ Export model(scene)
 
 ## Load glb
 
+[project template](https://github.com/mishazawa/Shreh/tree/2aa42da24c80fd700361caa625024fcf5073386e)
+
 ```ts
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 
