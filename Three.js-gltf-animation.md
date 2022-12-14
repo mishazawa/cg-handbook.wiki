@@ -1,5 +1,18 @@
 ## Create and animate model
 
+Example animation
+
+<img width="1252" alt="image" src="https://user-images.githubusercontent.com/7611372/207697924-fd4f06b4-e680-4689-b989-0a23365a6f48.png">
+
+In Non-linear animation editor create NLA Track
+[Blender NLA](https://docs.blender.org/manual/en/latest/editors/nla/tracks.html#action-track)
+
+<img width="857" alt="image" src="https://user-images.githubusercontent.com/7611372/207698548-ce83e8dd-3b07-4ae5-80a4-4ab5511587ce.png">
+
+Export model(scene)
+
+<img width="237" alt="image" src="https://user-images.githubusercontent.com/7611372/207699036-36028542-8cbf-49b4-b3b7-957c213765fd.png">
+
 
 
 ## Load glb
