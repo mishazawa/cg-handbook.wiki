@@ -136,6 +136,8 @@ for (let i = 0; i < 360; i++) {
 ```
 ## Inverse trigonometry (to estimate angle value)
 
+Inverse trigonometric functions are used to convert from Cartesian coordinates (x, y) to polar coordinates (r, θ). For example, if you have a point (x, y) in Cartesian coordinates and you want to rotate it by some angle θ, you can use the inverse trigonometric functions to convert the point to polar coordinates (r, θ), perform the rotation, and then convert the point back to Cartesian coordinates. This allows you to easily apply rotations to points and other geometric objects in a two-dimensional space.
+
 <img width="264" alt="image" src="https://user-images.githubusercontent.com/7611372/202486524-14449b98-7cd9-434d-a8ec-5984dbe82fd6.png">
 
 
@@ -146,6 +148,8 @@ angle = atan(b/c) // tan (0 - 90) =/
 ```
 
 ### Atan2 to estimate 0 - 360
+
+The atan2 function is a variant of the inverse tangent function that is used to compute the angle of a point relative to the origin (0, 0) in a two-dimensional coordinate system. Unlike the standard inverse tangent function, which only gives the angle of a point on the positive x-axis, the atan2 function can compute the angle of a point for any position in the plane.
 
 ```js
 angle = atan2(b, c); // atan2(y, x)
@@ -208,6 +212,7 @@ vector4 q = dihedral(v1, v2);
 # Matrices / Transformations
 
 Grid of numbers.
+In 2D space, a transformation matrix is a 3x3 matrix that defines how a point in the plane is mapped to a new position. In 3D space, a transformation matrix is a 4x4 matrix.
 
 ### Identity matrix
 
@@ -234,7 +239,13 @@ Used to check is matrix has inverse matrix variant.
 
 ### Inverse
 
-Used to revese transformations.
+Used to reverse transformations.
+
+The inverse of the matrix representing the transformation is the matrix that undoes the transformation. For example, the inverse of a matrix that represents a rotation in 3D space is the matrix that represents the opposite rotation.
+
+To find the inverse of a matrix, we need to find a matrix that, when multiplied by the original matrix, yields the identity matrix.
+
+In general, finding the inverse of a matrix can be computationally expensive, especially for large matrices. Therefore, in computer graphics, it is often more efficient to use the transpose of a matrix to represent the inverse of a transformation. This is because the transpose of a matrix is often the matrix that represents the inverse of the original transformation.
 
 ```
 @P *= inverse(4@mat);
@@ -243,6 +254,12 @@ Used to revese transformations.
 ### Transpose
 
 Swap rows with columns.
+
+Transpose of a rotation matrix is the same as its inverse. This is because rotation matrices are orthogonal matrices, which means that the transpose of a rotation matrix is also its inverse.
+
+If a matrix includes a translation component in addition to the rotation component, then the transpose of the matrix is not the same as its inverse. In this case, a simplified inversion algorithm can be used, involving a transpose and an adjustment of the translation term. 
+
+In general, to invert a matrix that encodes complex transformations, a full inversion function must be used. This can be computationally expensive, especially for large matrices.
 
 ### Multiplication scalar
 
@@ -286,6 +303,8 @@ Operation order is matter. TRS ≠ RTS ≠ SRT.
 
 ### Transformation matrix
 
+To apply a transformation to a point, the point is represented as a column vector, and the transformation matrix is multiplied by the vector to produce a new vector representing the transformed point. The specific elements of the transformation matrix determine the type of transformation that is applied. For example, a translation transformation matrix will contain elements that specify the distances by which the point should be moved in the x, y, and z directions.
+
 ```js
 // Position
 
@@ -307,6 +326,5 @@ x 0 0 0
 0 0 z 0
 0 0 0 1
 ```
-
 
 
