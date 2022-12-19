@@ -27,3 +27,21 @@ RR is a technique used to visualize the process of rendering a 3D scene by rende
 Reverse rendering can be useful for understanding the various steps involved in rendering a 3D scene and for debugging rendering issues. It can also be used as a creative tool to generate unique visual effects by manipulating the rendering process in unconventional ways.
 
 To implement reverse rendering, the renderer would need to store the intermediate rendering results for each step in the rendering pipeline and then use these results to recreate the rendering process in reverse order. This can be a complex and computationally intensive task, and may not be practical for real-time rendering applications.
+
+# Path tracing
+
+Path tracing is a technique used in computer graphics to generate photorealistic images of 3D scenes. It is a type of ray tracing, which is a rendering technique that simulates the way light travels through a 3D environment by tracing the paths of rays from the eye of the viewer through the scene.
+
+In path tracing, the renderer traces rays from the eye through the scene and records the color and intensity of the light that is scattered or absorbed by the objects in the scene. The renderer then uses this information to compute the final pixel colors for the image, taking into account the lighting, shading, and surface properties of the objects in the scene.
+
+Path tracing is known for producing highly realistic images with accurate lighting and shadow effects, but it can be computationally intensive and may require a significant amount of time to render a single frame. As a result, it is typically used for offline rendering, where the time required to generate a final image is not a limiting factor. However, advances in graphics hardware and rendering techniques have made it possible to use path tracing in real-time rendering applications as well.
+
+# Raymarching
+
+Raymarching is a technique used in computer graphics to render 3D scenes that involve shapes and objects that cannot be efficiently represented using traditional polygonal meshes. It works by tracing rays through the 3D scene and evaluating the distance from the ray to the nearest surface at each step.
+
+In raymarching, the renderer starts from a point in 3D space and marches the ray a small distance forward at each step, until it hits a surface or exceeds a maximum distance threshold. The renderer can then use the distance information to compute the color and other visual properties of the pixel corresponding to the ray.
+
+Raymarching is particularly well-suited for rendering volumetric and procedural geometry, as it allows the renderer to efficiently evaluate complex shapes and patterns without the need to explicitly store and manipulate large meshes. It is also often used to render complex visual effects such as fog, smoke, and atmospheric effects.
+
+Raymarching can be computationally intensive and may require a significant amount of time to render a single frame, particularly for scenes with a high level of detail. It is also more difficult to implement than some other rendering techniques, as it requires the use of specialized distance functions to evaluate the distance from the ray to the nearest surface.
