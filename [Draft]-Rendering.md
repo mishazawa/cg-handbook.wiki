@@ -8,6 +8,22 @@ However, forward rendering becomes less efficient as the complexity of the scene
 
 Forward rendering is still widely used in many rendering applications, particularly for real-time rendering in games and other interactive applications. However, it has largely been superseded by more advanced rendering techniques such as deferred rendering and physically based rendering, which offer improved performance and visual quality for more complex scenes.
 
+## Implementation Details
+
+In FR, some number of brightest lights that affect each object are rendered in fully per-pixel lit mode. Then, up to 4 point lights are calculated per-vertex. The other lights are computed as Spherical Harmonics (SH), which is much faster but is only an approximation.
+
+_Whether a light will be a per-pixel light or not is dependent on this:_
+
+* Lights that have their Render Mode set to Not Important are always per-vertex or SH.
+* Brightest directional light is always per-pixel.
+* Lights that have their Render Mode set to Important are always per-pixel.
+* If the above results in fewer lights than current Pixel Light Count [Quality Setting](https://docs.unity3d.com/Manual/class-QualitySettings.html), then more lights are rendered per-pixel, in order of decreasing brightness.
+
+_Rendering of each object happens as follows:_
+
+* Base Pass applies one per-pixel directional light and all per-vertex/SH lights.
+* Other per-pixel lights are rendered in additional passes, one pass for each light.
+
 # Deferred rendering
 
 DR is a rendering pipeline that delays the shading of pixels until all geometric and lighting information for a frame has been processed. In a deferred renderer, the rendering process is typically split into two stages: a geometry pass and a lighting pass.
