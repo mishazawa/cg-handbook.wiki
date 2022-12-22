@@ -24,7 +24,7 @@ _Rendering of each object happens as follows:_
 * Base Pass applies one per-pixel directional light and all per-vertex/SH lights.
 * Other per-pixel lights are rendered in additional passes, one pass for each light.
 
-## Execution order
+## Execution order (`CameraEvent` and `LightEvent`)
 
 * Unity renders depth for opaque geometry.
 * Unity renders depth normals for opaque geometry.
@@ -41,17 +41,6 @@ _Rendering of each object happens as follows:_
 * Unity applies post-processing effects.
 * Unity renders UI Canvases with a Rendering Mode that is not Screen Space - Camera.
 
-LightEvent order of execution
-During the “render shadows” stage above, for each shadow-casting Light, Unity performs these steps:
-
-[BeforeShadowMap](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.BeforeShadowMap.html)
-[BeforeShadowMapPass](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.BeforeShadowMapPass.html)
-Unity renders all shadow casters for the current Pass
-[AfterShadowMapPass](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.AfterShadowMapPass.html)
-Unity repeats the last three steps, for each Pass
-[AfterShadowMap](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.AfterShadowMap.html)
-[BeforeScreenSpaceMask](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.BeforeScreenSpaceMask.html)
-Unity gathers the shadow map into a screen space buffer and performs filtering *[AfterScreenSpaceMask](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.AfterScreenSpaceMask.html)
 # Deferred rendering
 
 DR is a rendering pipeline that delays the shading of pixels until all geometric and lighting information for a frame has been processed. In a deferred renderer, the rendering process is typically split into two stages: a geometry pass and a lighting pass.
@@ -79,6 +68,26 @@ On the downside, deferred shading has no real support for anti-aliasing and can�
 The rendering overhead of real-time lights in deferred shading is proportional to the number of pixels illuminated by the light and **not dependent** on Scene complexity. So small `Point Lights` or `Spot Lights` are very cheap to render and if they are fully or partially occluded by Scene GameObjects then they are even cheaper.
 
 Of course, lights with shadows are much more expensive than lights without shadows. In deferred shading, shadow-casting `GameObjects` still need to be rendered once or more for each shadow-casting light. Furthermore, the lighting shader that applies shadows has a higher rendering overhead than the one used when shadows are disabled.
+
+## Execution order (`CameraEvent` and `LightEvent`)
+
+* Unity renders opaque geometry
+* Unity resolves depth.
+* Unity renders default reflections, and Reflection Probe reflections.
+* Unity copies reflections to the Emissive channel of the G-buffer.
+* Unity renders shadows.
+  1. Unity renders all shadow casters for the current Pass
+  2. Unity repeats the last three steps, for each Pass
+  3. Unity gathers the shadow map into a screen space buffer and performs filtering
+* Unity processes the final pass.
+* Unity renders opaque geometry that cannot be rendered with deferred rendering.
+* Unity renders the skybox.
+* Unity renders halos.
+* Unity applies opaque-only post-processing effects.
+* Unity renders transparent geometry, and UI Canvases with a Rendering Mode of Screen Space - Camera.
+* Unity renders lens flares.
+* Unity applies post-processing effects.
+* Unity renders UI Canvases with a Rendering Mode that is not Screen Space - Camera.
 
 # Miscellaneous
 
