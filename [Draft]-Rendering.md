@@ -8,16 +8,16 @@ However, forward rendering becomes less efficient as the complexity of the scene
 
 Forward rendering is still widely used in many rendering applications, particularly for real-time rendering in games and other interactive applications. However, it has largely been superseded by more advanced rendering techniques such as deferred rendering and physically based rendering, which offer improved performance and visual quality for more complex scenes.
 
-## Implementation Details
+## Implementation Details (Unity)
 
-In FR, some number of brightest lights that affect each object are rendered in fully per-pixel lit mode. Then, up to 4 point lights are calculated per-vertex. The other lights are computed as Spherical Harmonics (SH), which is much faster but is only an approximation.
+In FR, some number of brightest lights that affect each object are rendered in fully per-pixel lit mode. Then, up to 4 point lights are calculated per-vertex. The other lights are computed as **Spherical Harmonics (SH)**, which is much faster but is only an approximation.
 
 _Whether a light will be a per-pixel light or not is dependent on this:_
 
-* Lights that have their Render Mode set to Not Important are always per-vertex or SH.
+* Lights that have their `Render Mode` set to `Not Important` are always per-vertex or SH.
 * Brightest directional light is always per-pixel.
-* Lights that have their Render Mode set to Important are always per-pixel.
-* If the above results in fewer lights than current Pixel Light Count [Quality Setting](https://docs.unity3d.com/Manual/class-QualitySettings.html), then more lights are rendered per-pixel, in order of decreasing brightness.
+* Lights that have their `Render Mode` set to Important are always per-pixel.
+* If the above results in fewer lights than current `Pixel Light Count` [Quality Setting](https://docs.unity3d.com/Manual/class-QualitySettings.html), then more lights are rendered per-pixel, in order of decreasing brightness.
 
 _Rendering of each object happens as follows:_
 
@@ -36,7 +36,25 @@ Deferred rendering has several advantages over traditional forward rendering pip
 
 Deferred rendering can also be more complex to implement and may not be well-suited for certain types of rendering tasks, such as those that require real-time alpha blending or transparent rendering.
 
-# Reverse rendering
+## Overview (Unity)
+
+When using deferred shading, there is no limit on the number of lights that can affect a `GameObject`. All lights are evaluated per-pixel, which means that they all interact correctly with normal maps, etc. Additionally, all lights can have cookies and shadows.
+
+Deferred shading has the advantage that the processing overhead of lighting is proportional to the number of pixels the light shines on. This is determined by the size of the light volume in the Scene regardless of how many `GameObjects` it illuminates. Therefore, performance can be improved by keeping lights small. Deferred shading also has highly consistent and predictable behaviour. The effect of each light is computed per-pixel, so there are no lighting computations that break down on large triangles.
+
+On the downside, deferred shading has no real support for anti-aliasing and can’t handle semi-transparent `GameObjects` (these are rendered using [forward rendering](#Forward-rendering)). There is also no support for the `Mesh Renderer`’s _Receive Shadows_ flag and culling masks are only supported in a limited way. You can only use up to four culling masks. That is, your culling layer mask must at least contain all layers minus four arbitrary layers, so 28 of the 32 layers must be set. Otherwise you get graphical artifacts.
+
+**Note**: Deferred rendering isn’t supported when using Orthographic projection. If the Camera’s projection mode is set to `Orthographic`, the Camera falls back to Forward rendering.
+
+## Performance considerations
+
+The rendering overhead of real-time lights in deferred shading is proportional to the number of pixels illuminated by the light and **not dependent** on Scene complexity. So small `Point Lights` or `Spot Lights` are very cheap to render and if they are fully or partially occluded by Scene GameObjects then they are even cheaper.
+
+Of course, lights with shadows are much more expensive than lights without shadows. In deferred shading, shadow-casting `GameObjects` still need to be rendered once or more for each shadow-casting light. Furthermore, the lighting shader that applies shadows has a higher rendering overhead than the one used when shadows are disabled.
+
+# Miscellaneous
+
+## Reverse rendering
 
 RR is a technique used to visualize the process of rendering a 3D scene by rendering it in reverse order, starting with the final pixel colors and working backwards through the rendering pipeline.
 
@@ -44,7 +62,7 @@ Reverse rendering can be useful for understanding the various steps involved in 
 
 To implement reverse rendering, the renderer would need to store the intermediate rendering results for each step in the rendering pipeline and then use these results to recreate the rendering process in reverse order. This can be a complex and computationally intensive task, and may not be practical for real-time rendering applications.
 
-# Path tracing
+## Path tracing
 
 Path tracing is a technique used in computer graphics to generate photorealistic images of 3D scenes. It is a type of ray tracing, which is a rendering technique that simulates the way light travels through a 3D environment by tracing the paths of rays from the eye of the viewer through the scene.
 
@@ -52,7 +70,7 @@ In path tracing, the renderer traces rays from the eye through the scene and rec
 
 Path tracing is known for producing highly realistic images with accurate lighting and shadow effects, but it can be computationally intensive and may require a significant amount of time to render a single frame. As a result, it is typically used for offline rendering, where the time required to generate a final image is not a limiting factor. However, advances in graphics hardware and rendering techniques have made it possible to use path tracing in real-time rendering applications as well.
 
-# Raymarching
+## Raymarching
 
 Raymarching is a technique used in computer graphics to render 3D scenes that involve shapes and objects that cannot be efficiently represented using traditional polygonal meshes. It works by tracing rays through the 3D scene and evaluating the distance from the ray to the nearest surface at each step.
 
