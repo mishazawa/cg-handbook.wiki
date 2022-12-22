@@ -24,6 +24,34 @@ _Rendering of each object happens as follows:_
 * Base Pass applies one per-pixel directional light and all per-vertex/SH lights.
 * Other per-pixel lights are rendered in additional passes, one pass for each light.
 
+## Execution order
+
+* Unity renders depth for opaque geometry.
+* Unity renders depth normals for opaque geometry.
+* Unity renders shadows. 
+  1. Unity renders all shadow casters for the current Pass
+  2. Unity repeats the last three steps, for each Pass
+  3. Unity gathers the shadow map into a screen space buffer and performs filtering
+* Unity renders opaque geometry.
+* Unity renders the skybox.
+* Unity renders halos.
+* Unity applies opaque-only post-processing effects.
+* Unity renders transparent geometry, and UI Canvases with a Rendering Mode of Screen Space - Camera.
+* Unity renders lens flares.
+* Unity applies post-processing effects.
+* Unity renders UI Canvases with a Rendering Mode that is not Screen Space - Camera.
+
+LightEvent order of execution
+During the “render shadows” stage above, for each shadow-casting Light, Unity performs these steps:
+
+[BeforeShadowMap](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.BeforeShadowMap.html)
+[BeforeShadowMapPass](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.BeforeShadowMapPass.html)
+Unity renders all shadow casters for the current Pass
+[AfterShadowMapPass](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.AfterShadowMapPass.html)
+Unity repeats the last three steps, for each Pass
+[AfterShadowMap](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.AfterShadowMap.html)
+[BeforeScreenSpaceMask](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.BeforeScreenSpaceMask.html)
+Unity gathers the shadow map into a screen space buffer and performs filtering *[AfterScreenSpaceMask](https://docs.unity3d.com/ScriptReference/Rendering.LightEvent.AfterScreenSpaceMask.html)
 # Deferred rendering
 
 DR is a rendering pipeline that delays the shading of pixels until all geometric and lighting information for a frame has been processed. In a deferred renderer, the rendering process is typically split into two stages: a geometry pass and a lighting pass.
